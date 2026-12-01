@@ -1,72 +1,9 @@
-Nutrition au fil des saisons
+CORRECTION DE L'ACCUEIL — VERSION 18
 
-Application web installable de découverte des produits locaux et de saison des Pyrénées-Orientales.
+Dans le dossier principal du dépôt GitHub, remplacez index.html et sw.js par ceux de ce dossier.
+Ajoutez photo-accueil-mediterranee.png dans ce même dossier principal.
 
-Contenu
-- index.html : application
-- manifest.webmanifest : nom et paramètres d'installation
-- sw.js : mise en cache pour une utilisation hors ligne après le premier chargement
-- logo-isabelle-fanet-*.png : logo Isabelle Fanet
-- icônes : icônes de l'application
+Ne remplacez pas supabase-config.js : conservez votre configuration Supabase existante.
+Ne supprimez pas les logos ni les fiches recettes déjà présentes.
 
-Menus
-Chaque repas proposé comporte des légumes, des féculents, une source de protéines (viande, volaille, poisson, œufs ou protéines végétales) et une bonne matière grasse. Les sources de protéines varient selon les recettes et les préférences renseignées.
-
-Précautions
-- Le site GitHub Pages est public.
-- Les réponses au questionnaire restent enregistrées localement dans le navigateur de l'appareil.
-- Ne pas saisir de données médicales sensibles.
-- Les données nutritionnelles chiffrées restent en attente de validation précise à partir de Ciqual 2025.
-- Les menus sont des propositions pédagogiques et ne remplacent pas un avis médical.
-- Vérifier les ingrédients, allergènes et étiquettes avant chaque préparation.
-
-Mise à jour
-Téléverser les fichiers de ce dossier à la racine du dépôt GitHub, en remplaçant les fichiers portant le même nom. Conserver le dossier .github déjà présent dans le dépôt.
-
-
-Mise à jour v10 – Guide de l’assiette santé
-- Ajout d’une rubrique « Mon assiette santé & mes portions » accessible depuis l’accueil.
-- Présentation visuelle des proportions de l’assiette et des repères de portions à la main.
-- Ajout explicite du pain nordique : une portion correspondant à la paume de la main, comme alternative aux féculents à cuisiner.
-- Incrément de la version du cache hors ligne pour que les navigateurs récupèrent la mise à jour.
-
-
-Mise à jour v11 – menus et référence nutritionnelle
-- Les menus suivent le nombre de repas déclaré : 2 repas = déjeuner et dîner ; 3 repas = petit-déjeuner, déjeuner et dîner.
-- Ajout de trois petits-déjeuners salés équilibrés, dont des options avec pain nordique sans cuisson.
-- Les exclusions et aliments refusés saisis en texte libre sont appliqués aux ingrédients et allergènes des recettes ; les recettes incompatibles sont écartées.
-- Référence documentaire mise à jour : Anses, 2025, Table Ciqual (3 484 aliments, 74 constituants). Les valeurs chiffrées restent masquées tant que la correspondance précise aliment/préparation n’est pas validée.
-
-
-Version 12 – fiabilisation du générateur de menus
-- Filtrage renforcé des exclusions en texte libre (accents, pluriels et formulations courantes).
-- Exclusion élargie des ingrédients laitiers en cas de sélection « Lactose » ; exclusion élargie des sources courantes de gluten et fruits à coque.
-- Trois repas : petit-déjeuner, déjeuner et dîner. Deux repas : déjeuner et dîner. « Cela varie » suit la réponse sur la fréquence du petit-déjeuner.
-- Cache hors ligne v12 ; les pages HTML sont désormais actualisées en priorité depuis le réseau, avec recours au cache en mode hors ligne.
-- Les données chiffrées Ciqual restent volontairement non affichées tant que le rapprochement exact de chaque aliment et de son état de préparation n'est pas validé.
-
-
-Version 13 – nouvelle interface et accès annuel
-- Nouvelle page d’accueil inspirée de la maquette fournie, avec logo Isabelle Fanet, visuel méditerranéen, bouton de découverte, engagements et étapes de fonctionnement.
-- Navigation mobile : Accueil, Menus, Recettes, Liste de courses et Mon profil.
-- Questionnaire de 35 questions gratuit.
-- Paiement unique de 5 € via le lien Swan fourni pour débloquer l’application pendant un an. Aucun abonnement mensuel ni renouvellement automatique n’est prévu dans cette version.
-- IMPORTANT : le lien Swan est ouvert dans une page externe. Cette version ne reçoit pas de confirmation automatique de la banque ; l’utilisateur déclare le paiement et l’accès local est activé pour un an. La vérification du paiement doit être faite séparément. Cette activation locale n’est pas une protection contre le partage ou la modification côté navigateur. Une intégration serveur avec notification bancaire sera nécessaire pour sécuriser réellement les accès payants.
-- Cache hors ligne incrémenté en v13.
-
-
-Version 15 – 4 fiches finalisées ajoutées à l’onglet Recettes : Chili revisité, Pommes de terre rôties maison, Escalivade du Sud et Châtaigne du Vallespir. Les visuels originaux transmis sont intégrés sans retouche et inclus dans le cache hors ligne.
-
-Correctif : les quatre fiches sont désormais encodées comme entrées dans la liste « Recettes », avec leur visuel original dans chaque fiche. Intitulés conservés exactement : patatoes fait maison, escalivade façon catalane, chili revisité, châtaignes du vallespir.
-
-Version 16 : chaque recette de l'onglet « Recettes » est présentée sous forme de fiche repliée et clairement cliquable. Touchez le titre « Ouvrir la fiche » pour déployer la photo, les ingrédients, les quantités, la préparation et les informations de régime/allergènes. Les noms des quatre fiches demandées sont conservés.
-
-
-Version 17 – Administration des recettes avec Supabase
-- Ajout d'un accès « Administration privée » dans le menu.
-- Connexion réservée à fanetisabelle25@gmail.com via Supabase Auth.
-- Ajout, modification, publication/dépublication et suppression de recettes dans la table Supabase `public.recettes`.
-- Import initial des recettes du site uniquement lorsque la table est vide, sans doublons.
-- Les visiteurs continuent à consulter les recettes publiées ; les écritures sont protégées par les politiques RLS de Supabase.
-- Configuration du projet à compléter dans `supabase-config.js` avec la clé `sb_publishable_` uniquement. Ne jamais placer une clé `sb_secret_` ou `service_role` dans le code public.
-- Le paiement Swan et son activation locale restent inchangés et ne constituent pas encore un contrôle d'abonnement sécurisé côté serveur.
+Le fichier index.html corrige le doctype qui s'affichait en haut de la page, remet en place la photo d'accueil avec le verre d'eau citronnée et harmonise les espacements et l'alignement du texte.
